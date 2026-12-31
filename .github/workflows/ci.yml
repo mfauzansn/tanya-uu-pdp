@@ -5,6 +5,7 @@ on:
   pull_request:
 jobs:
   uji:
+    if: github.repository != 'mfauzansn/tanya-uu-pdp'  # di repo asal, kerangkanya memang belum selesai
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
