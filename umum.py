@@ -11,7 +11,12 @@ MODEL_CADANGAN = "gemini-3.1-flash-lite"
 DITOLAK = (400, 401, 403)  # key salah, belum aktif, atau tidak diizinkan. Mengulang dan ganti model tidak menolong
 
 POLA_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
-POLA_HP = re.compile(r"(\+62|62|0)\s?8[\d\s-]{7,13}\d")
+# Nomor HP Indonesia: 0812..., 62812..., +62 812..., (0812) 3456 7890, 0812.3456.7890. Kode pesanan, harga, tanggal, dan jam tidak
+# ikut. NIK, telepon rumah, nama, dan alamat juga TIDAK tersamarkan: tambahkan polanya sendiri kalau dokumenmu memuatnya.
+POLA_HP = re.compile(
+    r"(?<![A-Za-z0-9])(?<![A-Za-z0-9]-)(?<!\d[.,])(?<!Rp )(?<!IDR )"  # bukan lanjutan kode, angka lain, atau harga
+    r"\(?(?:\+62\)?[\s.–-]{0,3}|62\)?[\s-]{0,3}|0\s?)\(?8[1-9]\d\)?"  # awalan, misalnya 0812 atau +62 812
+    r"(?:[\s.–-]{0,3}\d){5,9}(?!\d)")  # sisa angkanya, boleh dipisah spasi, titik, atau tanda hubung
 
 
 def baca_kunci():
